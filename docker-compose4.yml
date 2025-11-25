@@ -1,0 +1,19 @@
+---
+services:
+  mydb: 
+    image: postgres
+    environment:
+       POSTGRES_PASSWORD: INTELL
+       POSTGRES_DB: mydb
+       POSTGRES_USER: myuser
+
+  myadminer: 
+    image: adminer
+    ports:
+      - 9090:8080
+    links: 
+      - mydb:postgres
+...
+
+
+

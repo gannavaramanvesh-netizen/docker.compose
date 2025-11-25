@@ -1,0 +1,14 @@
+---
+services:
+  mydb: 
+   image: mysql
+   environment:
+     MYSQL_ROOT_PASSWORD: INTELL
+
+  mywordpress: 
+   image: wordpress
+   ports:
+     - 8888:80
+   links:
+     - mydb:mysql
+... 
